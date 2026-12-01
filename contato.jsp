@@ -1,3 +1,5 @@
+<%@ page language="java" contentType="text/html;charset=UTF-8" pageEncoding="UTF-8"%>
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -10,13 +12,13 @@
 
   <header>
     <div class="container topo">
-      <a href="index.html" class="logo">AUTO<span>CAR</span></a>
+      <a href="index.jsp" class="logo">AUTO<span>CAR</span></a>
       <nav>
         <ul>
-          <li><a href="index.html">Início</a></li>
-          <li><a href="carros.html">Carros</a></li>
-          <li><a href="sobre.html">Sobre</a></li>
-          <li><a href="contato.html" class="ativo">Contatos</a></li>
+          <li><a href="index.jsp">Início</a></li>
+          <li><a href="carros.jsp">Carros</a></li>
+          <li><a href="sobre.jsp">Sobre</a></li>
+          <li><a href="contato.jsp" class="ativo">Contatos</a></li>
         </ul>
       </nav>
     </div>
@@ -35,7 +37,17 @@
 
         <!-- Troque o e-mail abaixo pelo e-mail real da loja.
              Para envio de verdade, o ideal é usar um serviço de formulário (ex.: Formspree). -->
-        <form action="mailto:contato@autocar.com.br" method="post" enctype="text/plain">
+
+        
+<%
+if ("1".equals(request.getParameter("sucesso"))) {
+%>
+    <p style="color: green; font-weight: bold;"> Mensagem enviada com sucesso! </p>
+<%
+}
+%>
+
+        <form action="salvar_contato.jsp" method="post">
           <div class="campo">
             <label for="email">E-mail</label>
             <input type="email" id="email" name="email" placeholder="seuemail@exemplo.com" required>

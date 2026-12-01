@@ -17,7 +17,7 @@
         stmt.executeUpdate();
         stmt.close();
         conn.close();
-        response.sendRedirect("contatos.jsp?sucesso=1");
+        response.sendRedirect("contato.jsp?sucesso=1");
         }
         catch (Exception e) {
             out.println("Erro ao salvar contato: " + e.getMessage());
